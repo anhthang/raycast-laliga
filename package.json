@@ -55,9 +55,9 @@
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.103.4",
-    "@raycast/utils": "^2.2.1",
-    "axios": "^1.12.2",
+    "@raycast/api": "^1.104.11",
+    "@raycast/utils": "^2.2.3",
+    "axios": "^1.13.6",
     "date-fns": "^4.1.0",
     "json2md": "^2.0.3",
     "lodash.groupby": "^4.6.0"
@@ -66,10 +66,10 @@
     "@raycast/eslint-config": "^2.1.1",
     "@types/json2md": "^1.5.4",
     "@types/lodash.groupby": "^4.6.9",
-    "@types/react": "^19.2.2",
-    "eslint": "^9.38.0",
-    "prettier": "^3.6.2",
-    "typescript": "^5.9.3"
+    "@types/react": "^19.2.14",
+    "eslint": "^10.1.0",
+    "prettier": "^3.8.1",
+    "typescript": "^6.0.2"
   },
   "scripts": {
     "build": "ray build",
