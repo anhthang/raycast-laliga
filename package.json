@@ -61,6 +61,86 @@
             {
               "title": "All Clubs",
               "value": "all"
+            },
+            {
+              "title": "Athletic Club",
+              "value": "athletic-club"
+            },
+            {
+              "title": "Atlético de Madrid",
+              "value": "atletico-de-madrid"
+            },
+            {
+              "title": "CA Osasuna",
+              "value": "c-a-osasuna"
+            },
+            {
+              "title": "Celta",
+              "value": "rc-celta"
+            },
+            {
+              "title": "Deportivo Alavés",
+              "value": "d-alaves"
+            },
+            {
+              "title": "Elche CF",
+              "value": "elche-c-f"
+            },
+            {
+              "title": "FC Barcelona",
+              "value": "fc-barcelona"
+            },
+            {
+              "title": "Getafe CF",
+              "value": "getafe-cf"
+            },
+            {
+              "title": "Levante UD",
+              "value": "levante-ud"
+            },
+            {
+              "title": "Málaga CF",
+              "value": "malaga-cf"
+            },
+            {
+              "title": "R. Racing Club",
+              "value": "r-racing-club"
+            },
+            {
+              "title": "Rayo Vallecano",
+              "value": "rayo-vallecano"
+            },
+            {
+              "title": "RC Deportivo",
+              "value": "rc-deportivo"
+            },
+            {
+              "title": "RCD Espanyol de Barcelona",
+              "value": "rcd-espanyol"
+            },
+            {
+              "title": "Real Betis",
+              "value": "real-betis"
+            },
+            {
+              "title": "Real Madrid",
+              "value": "real-madrid"
+            },
+            {
+              "title": "Real Sociedad",
+              "value": "real-sociedad"
+            },
+            {
+              "title": "Sevilla FC",
+              "value": "sevilla-fc"
+            },
+            {
+              "title": "Valencia CF",
+              "value": "valencia-cf"
+            },
+            {
+              "title": "Villarreal CF",
+              "value": "villarreal-cf"
             }
           ]
         }
@@ -106,6 +186,86 @@
         {
           "title": "All Clubs",
           "value": "all"
+        },
+        {
+          "title": "Athletic Club",
+          "value": "athletic-club"
+        },
+        {
+          "title": "Atlético de Madrid",
+          "value": "atletico-de-madrid"
+        },
+        {
+          "title": "CA Osasuna",
+          "value": "c-a-osasuna"
+        },
+        {
+          "title": "Celta",
+          "value": "rc-celta"
+        },
+        {
+          "title": "Deportivo Alavés",
+          "value": "d-alaves"
+        },
+        {
+          "title": "Elche CF",
+          "value": "elche-c-f"
+        },
+        {
+          "title": "FC Barcelona",
+          "value": "fc-barcelona"
+        },
+        {
+          "title": "Getafe CF",
+          "value": "getafe-cf"
+        },
+        {
+          "title": "Levante UD",
+          "value": "levante-ud"
+        },
+        {
+          "title": "Málaga CF",
+          "value": "malaga-cf"
+        },
+        {
+          "title": "R. Racing Club",
+          "value": "r-racing-club"
+        },
+        {
+          "title": "Rayo Vallecano",
+          "value": "rayo-vallecano"
+        },
+        {
+          "title": "RC Deportivo",
+          "value": "rc-deportivo"
+        },
+        {
+          "title": "RCD Espanyol de Barcelona",
+          "value": "rcd-espanyol"
+        },
+        {
+          "title": "Real Betis",
+          "value": "real-betis"
+        },
+        {
+          "title": "Real Madrid",
+          "value": "real-madrid"
+        },
+        {
+          "title": "Real Sociedad",
+          "value": "real-sociedad"
+        },
+        {
+          "title": "Sevilla FC",
+          "value": "sevilla-fc"
+        },
+        {
+          "title": "Valencia CF",
+          "value": "valencia-cf"
+        },
+        {
+          "title": "Villarreal CF",
+          "value": "villarreal-cf"
         }
       ]
     }
@@ -122,7 +282,7 @@
     "@raycast/eslint-config": "^2.2.0",
     "@types/json2md": "^1.5.4",
     "@types/lodash.groupby": "^4.6.9",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "eslint": "^10.16.0",
     "prettier": "^3.10.2"

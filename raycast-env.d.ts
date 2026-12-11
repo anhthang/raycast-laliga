@@ -11,7 +11,7 @@ type ExtensionPreferences = {
   /** API Key - Your Ocp-Apim-Subscription-Key for accessing LaLiga data. */
   "apikey": string,
   /** Favorite Club - The club the League Table and My Club widgets follow. */
-  "club": "all"
+  "club": "all" | "athletic-club" | "atletico-de-madrid" | "c-a-osasuna" | "rc-celta" | "d-alaves" | "elche-c-f" | "fc-barcelona" | "getafe-cf" | "levante-ud" | "malaga-cf" | "r-racing-club" | "rayo-vallecano" | "rc-deportivo" | "rcd-espanyol" | "real-betis" | "real-madrid" | "real-sociedad" | "sevilla-fc" | "valencia-cf" | "villarreal-cf"
 }
 
 /** Preferences accessible in all the extension's commands */
@@ -32,7 +32,7 @@ declare namespace Preferences {
   namespace Widgets {
     export type NextMatch = ExtensionPreferences & {
   /** Club - The club whose next match the widget shows, or All Clubs for the next match of the league. */
-  "club": "all"
+  "club": "all" | "athletic-club" | "atletico-de-madrid" | "c-a-osasuna" | "rc-celta" | "d-alaves" | "elche-c-f" | "fc-barcelona" | "getafe-cf" | "levante-ud" | "malaga-cf" | "r-racing-club" | "rayo-vallecano" | "rc-deportivo" | "rcd-espanyol" | "real-betis" | "real-madrid" | "real-sociedad" | "sevilla-fc" | "valencia-cf" | "villarreal-cf"
 }
     export type LeagueTable = ExtensionPreferences & {}
     export type Matchweek = ExtensionPreferences & {}
