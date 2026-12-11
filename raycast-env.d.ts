@@ -9,7 +9,9 @@
 
 type ExtensionPreferences = {
   /** API Key - Your Ocp-Apim-Subscription-Key for accessing LaLiga data. */
-  "apikey": string
+  "apikey": string,
+  /** Favorite Club - The club the League Table and My Club widgets follow. */
+  "club": "all"
 }
 
 /** Preferences accessible in all the extension's commands */
@@ -24,6 +26,18 @@ declare namespace Preferences {
   export type Other = ExtensionPreferences & {}
   /** Preferences accessible in the `club` command */
   export type Club = ExtensionPreferences & {}
+}
+
+declare namespace Preferences {
+  namespace Widgets {
+    export type NextMatch = ExtensionPreferences & {
+  /** Club - The club whose next match the widget shows, or All Clubs for the next match of the league. */
+  "club": "all"
+}
+    export type LeagueTable = ExtensionPreferences & {}
+    export type Matchweek = ExtensionPreferences & {}
+    export type MyClub = ExtensionPreferences & {}
+  }
 }
 
 declare namespace Arguments {

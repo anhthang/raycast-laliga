@@ -11,7 +11,6 @@
   "license": "MIT",
   "categories": [
     "Data",
-    "Other",
     "Fun"
   ],
   "platforms": [
@@ -44,6 +43,48 @@
       "mode": "view"
     }
   ],
+  "widgets": [
+    {
+      "name": "next-match",
+      "title": "Next Match",
+      "description": "Count down to the next LaLiga EA Sports match, of every club or the one you choose, and follow its score live.",
+      "interval": "15m",
+      "preferences": [
+        {
+          "name": "club",
+          "title": "Club",
+          "description": "The club whose next match the widget shows, or All Clubs for the next match of the league.",
+          "required": false,
+          "type": "dropdown",
+          "default": "all",
+          "data": [
+            {
+              "title": "All Clubs",
+              "value": "all"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "league-table",
+      "title": "League Table",
+      "description": "Keep the current LaLiga EA Sports standings in sight, with your favorite club highlighted.",
+      "interval": "1h"
+    },
+    {
+      "name": "matchweek",
+      "title": "Matchday",
+      "description": "Follow every match of the current LaLiga EA Sports matchday, with live scores and kick-off times.",
+      "interval": "15m"
+    },
+    {
+      "name": "my-club",
+      "title": "My Club",
+      "description": "See your favorite club's position, points, next match and recent form at a glance.",
+      "interval": "1h"
+    }
+  ],
   "preferences": [
     {
       "name": "apikey",
@@ -51,25 +92,40 @@
       "description": "Your Ocp-Apim-Subscription-Key for accessing LaLiga data.",
       "required": false,
       "type": "textfield",
+      "placeholder": "LaLiga API subscription key",
       "default": "c13c3a8e2f6b46da9c5c425cf61fab3e"
+    },
+    {
+      "name": "club",
+      "title": "Favorite Club",
+      "description": "The club the League Table and My Club widgets follow.",
+      "required": false,
+      "type": "dropdown",
+      "default": "all",
+      "data": [
+        {
+          "title": "All Clubs",
+          "value": "all"
+        }
+      ]
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.104.11",
-    "@raycast/utils": "^2.2.3",
-    "axios": "^1.13.6",
-    "date-fns": "^4.1.0",
-    "json2md": "^2.0.3",
+    "@raycast/api": "^2.16.1",
+    "@raycast/utils": "^2.3.3",
+    "axios": "^1.22.0",
+    "date-fns": "^4.4.0",
+    "json2md": "^2.1.0",
     "lodash.groupby": "^4.6.0"
   },
   "devDependencies": {
-    "@raycast/eslint-config": "^2.1.1",
+    "@raycast/eslint-config": "^2.2.0",
     "@types/json2md": "^1.5.4",
     "@types/lodash.groupby": "^4.6.9",
-    "@types/react": "^19.2.14",
-    "eslint": "^10.1.0",
-    "prettier": "^3.8.1",
-    "typescript": "^6.0.2"
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2"
   },
   "scripts": {
     "build": "ray build",
