@@ -1,5 +1,5 @@
 import { Action, Icon, launchCommand, LaunchType } from "@raycast/api";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { isFinished, isLive } from "../api";
 import { Match, Team } from "../types";
 
@@ -33,8 +33,10 @@ export const isPlaying = (match: Match, teamSlug: string) =>
 
 const HOUR_MS = 60 * 60 * 1000;
 const LIVE_REFRESH_MS = 60 * 1000;
-// setTimeout fires at once for delays past about 24.8 days, so only wait for kick-offs this close.
+// Kick-offs closer than this get a timer of their own; Next Match counts down to them.
 const KICKOFF_WAIT_MS = 24 * HOUR_MS;
+// setTimeout fires at once for delays past about 24.8 days, so longer waits are split into steps of at most this.
+const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 
 /**
  * While a widget's card is visible, reloads it when the next of these matches kicks off, then every minute while one
@@ -43,6 +45,8 @@ const KICKOFF_WAIT_MS = 24 * HOUR_MS;
 export const useMatchRefresh = (matches: Match[], revalidate: () => void) => {
   // The kick-off time is part of the key, so a time that arrives later or moves re-arms the timer.
   const key = matches.map((m) => `${m.id}:${m.status}:${m.date ? new Date(m.date).getTime() : ""}`).join();
+  // Bumped to wake the effect, and the widget using the hook, when a far-off kick-off comes within KICKOFF_WAIT_MS.
+  const [wakeUp, setWakeUp] = useState(0);
 
   useEffect(() => {
     const now = Date.now();
@@ -57,7 +61,15 @@ export const useMatchRefresh = (matches: Match[], revalidate: () => void) => {
     }
 
     const next = Math.min(...kickoffs.filter((k) => k > now));
-    if (!Number.isFinite(next) || next - now > KICKOFF_WAIT_MS) return;
+    if (!Number.isFinite(next)) return;
+
+    // Too far off for a kick-off timer: check again once it's within reach, re-rendering the widget so it can switch
+    // to its countdown. A card stays visible for as long as Root Search is open, and the manifest interval only runs
+    // while it's hidden.
+    if (next - now > KICKOFF_WAIT_MS) {
+      const timeout = setTimeout(() => setWakeUp((n) => n + 1), Math.min(next - now - KICKOFF_WAIT_MS, MAX_TIMEOUT_MS));
+      return () => clearTimeout(timeout);
+    }
 
     let interval: NodeJS.Timeout | undefined;
     const timeout = setTimeout(() => {
@@ -71,7 +83,7 @@ export const useMatchRefresh = (matches: Match[], revalidate: () => void) => {
       clearTimeout(timeout);
       clearInterval(interval);
     };
-  }, [key]);
+  }, [key, wakeUp]);
 };
 
 export const RefreshAction = (props: { onRefresh: () => void }) => (
